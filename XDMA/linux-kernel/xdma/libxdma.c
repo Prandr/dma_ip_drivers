@@ -2669,7 +2669,7 @@ void xdma_device_offline(struct pci_dev *pdev, void *dev_hndl)
 	if (debug_check_dev_hndl(__func__, pdev, dev_hndl) < 0)
 		return;
 
-	pr_crit("XDMA%i goes offline... ", xdev->idx);
+	pr_crit("XDMA%i goes offline...\n", xdev->idx);
 
 	xdma_device_set_offline(xdev, true);
 	wait_for_engines_idle(xdev);
@@ -2682,7 +2682,7 @@ void xdma_device_offline(struct pci_dev *pdev, void *dev_hndl)
 	read_interrupts(xdev);
 	irq_teardown(xdev);
 
-	pr_cont("done.\n");
+	pr_crit("XDMA%i is offline.\n", xdev->idx);
 }
 
 void xdma_device_online(struct pci_dev *pdev, void *dev_hndl)
@@ -2697,7 +2697,7 @@ void xdma_device_online(struct pci_dev *pdev, void *dev_hndl)
 	if (debug_check_dev_hndl(__func__, pdev, dev_hndl) < 0)
 		return;
 
-	pr_info("XDMA%i goes back online... ", xdev->idx);
+	pr_info("XDMA%i goes back online...\n", xdev->idx);
 
 	for (i = 0; i < xdev->h2c_channel_num; i++) {
 		engine = &xdev->engine_h2c[i];
@@ -2728,7 +2728,7 @@ void xdma_device_online(struct pci_dev *pdev, void *dev_hndl)
 
 	xdma_device_set_offline(xdev, false);
 
-	pr_cont(" done.\n");
+	pr_info("XDMA%i is back online.\n", xdev->idx);
 }
 
 int xdma_device_restart(struct pci_dev *pdev, void *dev_hndl)
